@@ -270,3 +270,6 @@ details p { margin: 10px 0 0; color: var(--text-muted); }
 /* ---- Logo image ---- */
 .logo-img { height: 42px; width: auto; display: block; }
 .site-footer .logo-img { height: 44px; }
+.menu > li > a.top { color: var(--text); font-weight: 500; padding: 10px 14px; border-radius: var(--radius-sm); display: inline-flex; }
+.menu > li > a.top:hover, .menu > li > a.top.active { background: var(--surface); color: var(--heading); }
+.page .btn + .btn { margin-left: 10px; }
