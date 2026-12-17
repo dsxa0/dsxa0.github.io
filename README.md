@@ -40,4 +40,4 @@ A GitHub Pages blog where each entry is a **card that points to an article publi
 Install Ruby, then `bundle install` and `bundle exec jekyll serve`, and open http://localhost:4000.
 Without it, push and view the result at https://dsxa0.github.io.
 
-Brand navy `#01072a` comes from the style guide; the other colors and fonts are placeholders.
+Colors follow a charcoal and crimson palette (tokens at the top of `assets/style.css`). The background image is `assets/img/bg.jpg`.
