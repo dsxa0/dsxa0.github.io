@@ -266,3 +266,7 @@ details p { margin: 10px 0 0; color: var(--text-muted); }
 .lightbox img { max-width: 94vw; max-height: 90vh; border-radius: var(--radius-sm); box-shadow: var(--shadow); }
 .article .highlight { margin: 1em 0; }
 .article .highlight pre { margin: 0; }
+
+/* ---- Logo image ---- */
+.logo-img { height: 42px; width: auto; display: block; }
+.site-footer .logo-img { height: 44px; }

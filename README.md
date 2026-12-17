@@ -1,4 +1,4 @@
-# Blue Team Notes (Jekyll)
+# dsxa0 (Jekyll blog)
 
 A Jekyll blog for GitHub Pages. Push to a repo named `<username>.github.io` and GitHub builds it for you.
 

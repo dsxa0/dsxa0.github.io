@@ -3,7 +3,7 @@ layout: page
 title: About
 eyebrow: About
 permalink: /about/
-description: About the author of Blue Team Notes.
+description: About dsxa0, the author of this blog.
 ---
 
 I am a final-year Computer Science student at Al-Ribat National University in Khartoum, Sudan, expecting to graduate in 2027. I am building a career in cybersecurity, focused on Blue Team and SOC operations.
