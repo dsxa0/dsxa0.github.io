@@ -1,0 +1,33 @@
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="container nav">
+<a class="logo" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} home"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 5c-5 0-9 4.5-10 7 1 2.5 5 7 10 7s9-4.5 10-7c-1-2.5-5-7-10-7zm0 11.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg><span>{{ site.title }}</span></a>
+<button class="nav-toggle" aria-expanded="false" aria-label="Toggle menu">Menu</button>
+<ul class="menu">
+<li class="has-dd"><button aria-expanded="false" aria-haspopup="true">Research<svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l4 4 4-4"/></svg></button>
+<div class="dropdown">
+<a class="item" href="{{ '/?cat=DFIR' | relative_url }}"><strong>DFIR Notes</strong><span>Evidence handling, volatility and reporting.</span></a>
+<a class="item" href="{{ '/?cat=Network%20Analysis' | relative_url }}"><strong>Network Analysis</strong><span>Packet-level detection with Wireshark.</span></a>
+<a class="item" href="{{ '/?cat=Projects' | relative_url }}"><strong>Projects</strong><span>Open-source tooling for defenders.</span></a>
+<div class="promo"><strong>Read the latest</strong><p>New write-ups land here first.</p><a href="{{ '/#posts' | relative_url }}">Open the blog &rarr;</a></div>
+</div></li>
+<li class="has-dd"><button aria-expanded="false" aria-haspopup="true">Projects<svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l4 4 4-4"/></svg></button>
+<div class="dropdown">
+<a class="item" href="{{ '/?cat=Projects' | relative_url }}"><strong>All Projects</strong><span>Open-source work written up on this blog.</span></a>
+<a class="item" href="{{ '/about/#kb' | relative_url }}"><strong>Knowledge Base</strong><span>Obsidian notes for Blue Team and DFIR work.</span></a>
+<div class="promo"><strong>Build with me</strong><p>Open-source work is public on GitHub.</p><a href="https://github.com/{{ site.github_username }}" rel="noopener">View GitHub &rarr;</a></div>
+</div></li>
+<li class="has-dd"><button aria-expanded="false" aria-haspopup="true">Learning<svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l4 4 4-4"/></svg></button>
+<div class="dropdown">
+<a class="item" href="{{ '/#focus' | relative_url }}"><strong>SOC Operations</strong><span>Triage, escalation and detection thinking.</span></a>
+<a class="item" href="{{ '/about/#path' | relative_url }}"><strong>Career Path</strong><span>How I am preparing for Blue Team roles.</span></a>
+<div class="promo"><strong>Study notes</strong><p>Short, practical write-ups.</p><a href="{{ '/#posts' | relative_url }}">Browse notes &rarr;</a></div>
+</div></li>
+<li class="has-dd right"><button aria-expanded="false" aria-haspopup="true">Resources<svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l4 4 4-4"/></svg></button>
+<div class="dropdown">
+<a class="item" href="{{ '/about/' | relative_url }}"><strong>About</strong><span>Who writes this blog and why.</span></a>
+<a class="item" href="{{ '/#faq' | relative_url }}"><strong>FAQ</strong><span>Quick answers about the notes.</span></a>
+<div class="promo"><strong>Say hello</strong><p>Questions or feedback are welcome.</p><a href="{{ '/contact/' | relative_url }}">Contact me &rarr;</a></div>
+</div></li>
+<li><a class="btn btn-primary" href="{{ '/contact/' | relative_url }}">Get in Touch</a></li>
+</ul>
+</div></header>

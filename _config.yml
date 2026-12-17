@@ -1,0 +1,21 @@
+# Site settings
+title: Blue Team Notes
+description: "Research, notes and tools from a Blue Team student: log analysis, DFIR and network analysis write-ups."
+author: Ali
+github_username: dsxa0
+
+# For a user site (dsxa0.github.io) leave baseurl empty and url as below.
+url: "https://dsxa0.github.io"
+baseurl: ""
+
+# Posts live in _posts/ as YYYY-MM-DD-title.md and are published at /posts/title/
+permalink: /posts/:title/
+
+markdown: kramdown
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules
