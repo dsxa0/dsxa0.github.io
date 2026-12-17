@@ -60,6 +60,7 @@
     cards.forEach(function (c) { c.hidden = true; });
     list.slice((state.page - 1) * PAGE, state.page * PAGE).forEach(function (c) { c.hidden = false; });
     empty.hidden = list.length > 0;
+    if (!cards.length) empty.textContent = 'No posts yet. New write-ups are coming soon.';
     catBtns.forEach(function (b) { b.classList.toggle('active', b.dataset.cat === state.cat); });
     pag.innerHTML = '';
     if (pages > 1) {
