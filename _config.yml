@@ -8,7 +8,9 @@ github_username: dsxa0
 url: "https://dsxa0.github.io"
 baseurl: ""
 
-# Posts live in _posts/ as YYYY-MM-DD-title.md and are published at /posts/title/
+# Entries live in _posts/ as YYYY-MM-DD-title.md. Each is a card that points to an article published elsewhere.
+# direct_cards: false -> a card opens its own page (cover, tags, related); true -> a card opens the original article directly.
+direct_cards: false
 permalink: /posts/:title/
 
 markdown: kramdown

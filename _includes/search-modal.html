@@ -1,0 +1,8 @@
+<div class="sx" id="sx" hidden role="dialog" aria-modal="true" aria-label="Search articles and tags">
+<div class="sx-box">
+<div class="sx-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+<input id="sx-input" type="search" placeholder="Search articles and tags" autocomplete="off" aria-label="Search articles and tags"><button class="sx-close" id="sx-close" type="button">Esc</button></div>
+<div class="sx-sec" id="sx-tags-sec"><h5>Explore tags</h5><div class="sx-tags" id="sx-tags"></div></div>
+<div><ul class="sx-results" id="sx-results"></ul><p class="sx-none" id="sx-none" hidden>No articles match.</p></div>
+</div></div>
+<script type="application/json" id="sx-data">[{% for sp in site.posts %}{% capture sx_img %}{% include img-url.html src=sp.image %}{% endcapture %}{% assign sx_direct = false %}{% if site.direct_cards and sp.external_url %}{% assign sx_direct = true %}{% endif %}{"t":{{ sp.title | jsonify }},"u":{% if sx_direct %}{{ sp.external_url | jsonify }}{% else %}{{ sp.url | relative_url | jsonify }}{% endif %},"s":{{ sp.summary | jsonify }},"g":{{ sp.tags | jsonify }},"p":{{ sp.platform | jsonify }},"d":{{ sp.date | date: "%b %-d, %Y" | jsonify }},"i":{{ sx_img | strip | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>

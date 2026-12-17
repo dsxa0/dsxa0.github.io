@@ -2,32 +2,25 @@
 layout: default
 ---
 {% assign topics = site.posts | map: "topic" | uniq | sort %}
-{% assign project_posts = site.posts | where: "topic", "Projects" %}
+{% assign platforms = site.posts | map: "platform" | uniq %}
 <section class="hero"><div class="container hero-grid"><div>
 <span class="eyebrow">Blog</span>
 <h1>Research, notes and tools from a Blue Team student</h1>
 <p class="sub">Open-source projects, DFIR fundamentals, network analysis and log-hunting write-ups, built while preparing for a career in SOC operations.</p>
 <div class="cta-row"><a class="btn btn-primary" href="#posts">Read the Notes</a><a class="btn btn-ghost" href="{{ '/about/' | relative_url }}">About Me</a></div>
-<ul class="stats"><li><b>{{ site.posts.size }}</b><span>write-ups</span></li><li><b>{{ topics.size }}</b><span>topics</span></li><li><b>{{ project_posts.size }}</b><span>open-source projects</span></li></ul>
+<ul class="stats"><li><b>{{ site.posts.size }}</b><span>articles</span></li><li><b>{{ topics.size }}</b><span>topics</span></li><li><b>{% if site.posts.size > 0 %}{{ platforms.size }}{% else %}0{% endif %}</b><span>platforms</span></li></ul>
 </div>
 <div class="term" aria-hidden="true"><div class="term-bar"><i></i><i></i><i></i><span>argus &mdash; access.log</span></div><pre id="term"></pre><div class="term-note">Illustrative sample output</div></div>
 </div></section>
 
 <div class="container layout" id="posts">
 <div>
-<div class="toolbar"><input id="search" class="search" type="search" placeholder="Search posts, tags and topics" aria-label="Search posts"></div>
+<div class="filter-note" id="filter-note" hidden></div>
 <div class="grid" id="post-grid">
-{% for post in site.posts %}
-{% assign thumb = post.image | default: '/assets/img/default.svg' %}
-<article class="card" data-cat="{{ post.topic | escape }}" data-title="{{ post.title | escape }}" data-tags="{{ post.tags | join: ' ' | escape }}">
-<a class="thumb" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ thumb | relative_url }}" alt="" loading="lazy" width="768" height="576"></a>
-<div class="card-body"><div class="meta"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %-d, %Y" }}</time><a class="tag" href="{{ post.topic | url_encode | prepend: '/?cat=' | relative_url }}">{{ post.topic }}</a></div>
-<h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-<p>{{ post.summary }}</p>
-<a class="more" href="{{ post.url | relative_url }}">Read more &rarr;</a></div></article>
+{% for post in site.posts %}{% include post-card.html post=post %}
 {% endfor %}
 </div>
-<p id="empty" class="empty" hidden>No posts match that search.</p>
+<p id="empty" class="empty" hidden>No articles match.</p>
 <nav class="pagination" id="pagination" aria-label="Pagination"></nav>
 </div>
 <aside class="sidebar">
@@ -38,8 +31,8 @@ layout: default
 {% endfor %}
 </ul></div>
 <div class="widget"><h4>Latest</h4><ul class="latest">
-{% for post in site.posts limit: 4 %}{% assign thumb = post.image | default: '/assets/img/default.svg' %}
-<li><a href="{{ post.url | relative_url }}"><img src="{{ thumb | relative_url }}" alt="" width="150" height="150" loading="lazy"><span><strong>{{ post.title }}</strong><small>{{ post.date | date: "%b %-d, %Y" }}</small></span></a></li>
+{% for post in site.posts limit: 4 %}{% capture lt_img %}{% include img-url.html src=post.image %}{% endcapture %}{% assign lt_direct = false %}{% if site.direct_cards and post.external_url %}{% assign lt_direct = true %}{% endif %}
+<li><a href="{% if lt_direct %}{{ post.external_url }}{% else %}{{ post.url | relative_url }}{% endif %}"><img src="{{ lt_img | strip }}" alt="" width="150" height="150" loading="lazy"><span><strong>{{ post.title }}</strong><small>{{ post.date | date: "%b %-d, %Y" }}</small></span></a></li>
 {% endfor %}
 </ul></div>
 <div class="widget promo"><strong>On GitHub</strong><p>Open-source tools for defenders, with code you can read and reuse.</p><a href="https://github.com/{{ site.github_username }}" rel="noopener">View my GitHub &rarr;</a></div>

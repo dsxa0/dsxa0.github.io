@@ -10,9 +10,11 @@
 <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
 <link rel="icon" href="{{ '/assets/favicon.png' | relative_url }}" type="image/png">
 <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+{% if page.redirect and page.external_url %}<meta http-equiv="refresh" content="4; url={{ page.external_url }}">{% endif %}
 </head><body>
 {% include header.html %}
 <main id="main">{{ content }}</main>
 {% include footer.html %}
+{% include search-modal.html %}
 <script src="{{ '/assets/app.js' | relative_url }}" defer></script>
 </body></html>

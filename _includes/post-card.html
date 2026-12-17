@@ -1,0 +1,13 @@
+{%- assign pc_post = include.post -%}
+{%- capture pc_cover %}{% include img-url.html src=pc_post.image %}{% endcapture -%}
+{%- assign pc_direct = false -%}
+{%- if site.direct_cards and pc_post.external_url -%}{%- assign pc_direct = true -%}{%- endif -%}
+<article class="pc" data-cat="{{ pc_post.topic | escape }}" data-title="{{ pc_post.title | escape }}" data-tags="{{ pc_post.tags | join: '|' | escape }}">
+<img class="pc-bg" src="{{ pc_cover | strip }}" alt="" loading="lazy" width="768" height="576">
+<div class="pc-shade"></div>
+<div class="pc-body">
+<div class="pc-meta">{{ pc_post.platform | default: 'External article' }} &middot; <time datetime="{{ pc_post.date | date: '%Y-%m-%d' }}">{{ pc_post.date | date: "%b %-d, %Y" }}</time></div>
+<h3><a href="{% if pc_direct %}{{ pc_post.external_url }}{% else %}{{ pc_post.url | relative_url }}{% endif %}"{% if pc_direct %} target="_blank" rel="noopener"{% endif %}>{{ pc_post.title }}</a></h3>
+{% if pc_post.summary %}<p>{{ pc_post.summary }}</p>{% endif %}
+<div class="pc-tags">{% for pc_tag in pc_post.tags %}<a class="chip" href="{{ pc_tag | url_encode | prepend: '/?tag=' | relative_url }}">{{ pc_tag }}</a>{% endfor %}</div>
+</div></article>

@@ -1,0 +1,2 @@
+{%- assign imgu_tmp = include.src | default: '/assets/img/default.svg' -%}
+{%- if imgu_tmp contains '://' -%}{{ imgu_tmp }}{%- else -%}{{ imgu_tmp | relative_url }}{%- endif -%}

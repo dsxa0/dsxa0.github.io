@@ -1,26 +1,13 @@
 ---
-title: "Your post title"
-topic: DFIR            # one category per post: DFIR, Network Analysis, Projects, or a new one
-tags: [Tag One, Tag Two, Tag Three]
-summary: "One or two sentences shown on the post card and in search results."
-image: /assets/img/your-cover.png   # optional; a default cover is used if you leave this out
+# Copy this file to _posts/ and name it YYYY-MM-DD-short-english-title.md
+title: "Title of your article"
+topic: OSINT                 # category shown in the sidebar (one per entry)
+platform: Medium             # where the article is published: Medium, Substack, GitHub, ...
+external_url: https://medium.com/@you/your-article
+image: /assets/img/your-cover.png    # local file in assets/img/ or a full https:// image URL (optional)
 image_alt: "Short description of the cover"   # optional
+tags: [OSINT, Threat Actors, Wireshark]
+summary: "One or two sentences shown on the card."
+# direct_cards in _config.yml decides if the card opens this page or the original article.
+# redirect: true             # optional: this page forwards to the original after a few seconds
 ---
-
-<div class="tldr" markdown="1">
-**TL;DR:** One short paragraph that gives the answer first.
-</div>
-
-## First heading
-
-Write in plain Markdown. A [link](https://example.com) opens in a new tab automatically.
-
-![Describe the image](/assets/img/your-screenshot.png "Optional caption shown under the image")
-
-```bash
-a-command --with-flags
-```
-
-| Column | Column |
-|---|---|
-| value | value |

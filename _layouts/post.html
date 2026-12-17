@@ -1,20 +1,49 @@
 ---
 layout: default
 ---
-{% assign words = content | number_of_words %}
-{% assign mins = words | divided_by: 200.0 | ceil %}
-<div class="progress" aria-hidden="true"><span></span></div>
-<div class="container"><article class="article">
+{% capture cover %}{% include img-url.html src=page.image %}{% endcapture %}
+<div class="container stub">
+<div class="stub-hero">
+<figure class="stub-cover"><img src="{{ cover | strip }}" alt="{{ page.image_alt | default: '' | escape }}" width="768" height="576"></figure>
+<div class="stub-info">
 <span class="eyebrow">{{ page.topic }}</span>
 <h1>{{ page.title }}</h1>
-<div class="meta"><span>{{ site.author }}</span><span>&middot;</span><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%b %-d, %Y" }}</time><span>&middot;</span><span>{{ mins }} min read</span>{% for t in page.tags %}<span class="tag">{{ t }}</span>{% endfor %}</div>
-{% assign cover = page.image | default: '/assets/img/default.svg' %}
-<figure class="cover"><img src="{{ cover | relative_url }}" alt="{{ page.image_alt | default: '' | escape }}" width="768" height="576"></figure>
-{{ content }}
-{% assign others = site.posts | where_exp: "p", "p.url != page.url" %}
-{% if others.size > 0 %}
-<h2>Keep Reading</h2>
-<ul>{% for p in others limit: 2 %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>{% endfor %}</ul>
+{% if page.summary %}<p class="lead">{{ page.summary }}</p>{% endif %}
+<div class="meta"><span>{{ site.author }}</span><span>&middot;</span><span>{{ page.platform | default: 'External article' }}</span><span>&middot;</span><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%b %-d, %Y" }}</time></div>
+<div class="stub-tags">{% for t in page.tags %}<a class="chip" href="{{ t | url_encode | prepend: '/?tag=' | relative_url }}">{{ t }}</a>{% endfor %}</div>
+{% if page.external_url %}<a class="btn btn-primary" href="{{ page.external_url }}" target="_blank" rel="noopener">Read the full article &rarr;</a>{% endif %}
+</div>
+</div>
+{% if page.external_url %}
+<div class="stub-note"><p>The full article is published on <strong>{{ page.platform | default: 'another platform' }}</strong>.{% if page.redirect %} Opening it automatically in a few seconds.{% endif %}</p><a href="{{ page.external_url }}" target="_blank" rel="noopener">{{ page.external_url | replace: 'https://', '' | replace: 'http://', '' | truncate: 70 }}</a></div>
 {% endif %}
-<p><a class="btn btn-ghost" href="{{ '/' | relative_url }}">&larr; Back to the blog</a></p>
-</article></div>
+</div>
+
+{% capture related %}
+{%- assign listed = "|" -%}
+{%- assign shown = 0 -%}
+{%- assign needs = "3,2,1" | split: "," -%}
+{%- for need in needs -%}
+{%- assign need_n = need | plus: 0 -%}
+{%- for rp in site.posts -%}
+{%- assign rkey = "|" | append: rp.url | append: "|" -%}
+{%- if rp.url != page.url and shown < 3 -%}
+{%- unless listed contains rkey -%}
+{%- assign shared = 0 -%}
+{%- for rt in rp.tags -%}{%- if page.tags contains rt -%}{%- assign shared = shared | plus: 1 -%}{%- endif -%}{%- endfor -%}
+{%- assign ok = false -%}
+{%- if need_n == 3 and shared >= 3 -%}{%- assign ok = true -%}{%- elsif need_n < 3 and shared == need_n -%}{%- assign ok = true -%}{%- endif -%}
+{%- if ok -%}
+{%- assign listed = listed | append: rp.url | append: "|" -%}
+{%- assign shown = shown | plus: 1 -%}
+{% include post-card.html post=rp %}
+{%- endif -%}
+{%- endunless -%}
+{%- endif -%}
+{%- endfor -%}
+{%- endfor -%}
+{% endcapture %}
+{% assign related_trim = related | strip %}
+{% if related_trim != "" %}
+<section class="container related"><h2 class="related-title">You may also like</h2><div class="grid">{{ related_trim }}</div></section>
+{% endif %}
