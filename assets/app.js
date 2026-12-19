@@ -145,4 +145,28 @@
     }, { threshold: .12 });
     document.querySelectorAll('.pc, .widget, .stub-note').forEach(function (e) { e.classList.add('reveal'); io.observe(e); });
   }
+
+  // ---------- Theme switcher (remembered in this browser) ----------
+  (function () {
+    var btn = document.querySelector('.theme-btn'), pop = document.querySelector('.theme-pop');
+    if (!btn || !pop) return;
+    var root = document.documentElement, metas = { violet: '#0d0a14', crimson: '#0f0e14' };
+    function mark() {
+      var cur = root.getAttribute('data-theme') || 'violet';
+      pop.querySelectorAll('[data-theme-set]').forEach(function (o) { o.setAttribute('aria-checked', o.getAttribute('data-theme-set') === cur ? 'true' : 'false'); });
+    }
+    function setPop(open) { pop.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+    btn.addEventListener('click', function (e) { e.stopPropagation(); setPop(pop.hidden); });
+    pop.addEventListener('click', function (e) {
+      var o = e.target.closest('[data-theme-set]'); if (!o) return;
+      var t = o.getAttribute('data-theme-set');
+      root.setAttribute('data-theme', t);
+      try { localStorage.setItem('theme', t); } catch (x) {}
+      var m = document.querySelector('meta[name="theme-color"]'); if (m && metas[t]) m.setAttribute('content', metas[t]);
+      mark(); setPop(false);
+    });
+    document.addEventListener('click', function () { setPop(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setPop(false); });
+    mark();
+  })();
 })();
