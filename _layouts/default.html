@@ -4,12 +4,12 @@
 {% assign page_desc = page.summary | default: page.description | default: site.description %}
 <title>{% if page.title %}{{ page.title | escape }} | {% endif %}{{ site.title | escape }}</title>
 <meta name="description" content="{{ page_desc | strip_html | escape }}">
-<meta name="theme-color" content="#0d0a14">
+<meta name="theme-color" content="#070c1c">
 <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
 <meta property="og:description" content="{{ page_desc | strip_html | escape }}">
 <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
 <link rel="icon" href="{{ '/assets/favicon.png' | relative_url }}" type="image/png">
-<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>try{var t=localStorage.getItem("theme");if(/^(blue|red|green|violet|amber)$/.test(t))document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
 {% if page.redirect and page.external_url %}<meta http-equiv="refresh" content="4; url={{ page.external_url }}">{% endif %}
 </head><body>

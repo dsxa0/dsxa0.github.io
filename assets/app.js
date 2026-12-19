@@ -150,9 +150,9 @@
   (function () {
     var btn = document.querySelector('.theme-btn'), pop = document.querySelector('.theme-pop');
     if (!btn || !pop) return;
-    var root = document.documentElement, metas = { violet: '#0d0a14', crimson: '#0f0e14' };
+    var root = document.documentElement, metas = { blue: '#070c1c', red: '#12070a', green: '#060f0a', violet: '#0d0a18', amber: '#0e0c0b' };
     function mark() {
-      var cur = root.getAttribute('data-theme') || 'violet';
+      var cur = root.getAttribute('data-theme') || 'blue';
       pop.querySelectorAll('[data-theme-set]').forEach(function (o) { o.setAttribute('aria-checked', o.getAttribute('data-theme-set') === cur ? 'true' : 'false'); });
     }
     function setPop(open) { pop.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }

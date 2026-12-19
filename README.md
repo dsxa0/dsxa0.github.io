@@ -40,4 +40,4 @@ A GitHub Pages blog where each entry is a **card that points to an article publi
 Install Ruby, then `bundle install` and `bundle exec jekyll serve`, and open http://localhost:4000.
 Without it, push and view the result at https://dsxa0.github.io.
 
-Colors follow a charcoal and crimson palette (tokens at the top of `assets/style.css`). The background image is `assets/img/bg.jpg`.
+Visitors can switch the look from the palette icon in the header. Each theme (blue, red, green, violet, amber) is a palette plus its own background image: `assets/img/bg-<name>.jpg`. Tokens and theme blocks are in `assets/style.css`; to add a theme, add an image, a `:root[data-theme="name"]` block, a button in `_includes/header.html`, and the name in the regex in `_layouts/default.html` and the `metas` map in `assets/app.js`.

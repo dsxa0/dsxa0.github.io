@@ -2,21 +2,21 @@
    Verified from SKILL.md: brand navy #0f0e14, 4:3 card thumbs, 1:1 sidebar thumbs.
    PLACEHOLDER tokens (SKILL.md marks them [CONFIRM]): everything under "placeholder". */
 :root {
-  --brand: #0d0a14;            /* verified */
+  --brand: #070c1c;
   /* placeholder tokens */
-  --bg: #0d0a14;
-  --surface: #15111f;
-  --surface-2: #1d1829;
-  --border: #2c2540;
+  --bg: #070c1c;
+  --surface: #0d1530;
+  --surface-2: #142042;
+  --border: #1f2f5c;
   --text: #e9e7ee;
   --text-muted: #9d9aa9;
   --heading: #ffffff;
-  --accent: #b36bff;
-  --accent-ink: #12081c;
-  --accent-2: #ff5a6a;
-  --accent-rgb: 179, 107, 255;
-  --accent2-rgb: 255, 90, 106;
-  --bg-rgb: 13, 10, 20;
+  --accent: #4d9bff;
+  --accent-ink: #04101f;
+  --accent-2: #7cc4ff;
+  --accent-rgb: 77, 155, 255;
+  --accent2-rgb: 124, 196, 255;
+  --bg-rgb: 7, 12, 28;
   --radius: 14px;
   --radius-sm: 8px;
   --radius-pill: 999px;
@@ -323,24 +323,53 @@ details p { margin: 10px 0 0; color: var(--text-muted); }
 .menu .icon-btn:hover { border-color: var(--accent); color: var(--accent); background: transparent; }
 .menu .icon-btn svg { width: 18px; height: 18px; }
 
-/* ---- Background image (fixed, full page, darkened by an overlay) ---- */
+/* ---- Background image (fixed, full page, darkened by an overlay). Each theme = palette + its own image ---- */
 body { position: relative; }
 body::before {
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(var(--bg-rgb),.35) 0%, rgba(var(--bg-rgb),.72) 55%, rgba(var(--bg-rgb),.9) 100%),
-    url("img/bg.jpg") center / cover no-repeat;
+    linear-gradient(180deg, rgba(var(--bg-rgb),.38) 0%, rgba(var(--bg-rgb),.74) 55%, rgba(var(--bg-rgb),.92) 100%),
+    url("img/bg-blue.jpg") 60% center / cover no-repeat;
 }
-/* ---- Themes: each theme = palette + its own background image ---- */
-:root[data-theme="crimson"] {
-  --brand: #0f0e14; --bg: #0f0e14; --surface: #17161e; --surface-2: #1f1e28; --border: #2a2933;
-  --accent: #ff4d5e; --accent-ink: #14080a; --accent-2: #ff8a4d;
-  --accent-rgb: 255, 77, 94; --accent2-rgb: 255, 138, 77; --bg-rgb: 15, 14, 20;
+:root[data-theme="red"] {
+  --brand: #12070a; --bg: #12070a; --surface: #1b0d11; --surface-2: #25131a; --border: #3a1c25;
+  --accent: #ff3b4e; --accent-ink: #14080a; --accent-2: #ff7a5c;
+  --accent-rgb: 255, 59, 78; --accent2-rgb: 255, 122, 92; --bg-rgb: 18, 7, 10;
 }
-:root[data-theme="crimson"] body::before {
+:root[data-theme="red"] body::before {
   background:
-    linear-gradient(180deg, rgba(var(--bg-rgb),.4) 0%, rgba(var(--bg-rgb),.75) 55%, rgba(var(--bg-rgb),.92) 100%),
-    url("img/bg-crimson.jpg") center / cover no-repeat;
+    linear-gradient(180deg, rgba(var(--bg-rgb),.38) 0%, rgba(var(--bg-rgb),.74) 55%, rgba(var(--bg-rgb),.92) 100%),
+    url("img/bg-red.jpg") center / cover no-repeat;
+}
+:root[data-theme="green"] {
+  --brand: #060f0a; --bg: #060f0a; --surface: #0d1a12; --surface-2: #13261a; --border: #1f3a28;
+  --accent: #5cff7a; --accent-ink: #04140a; --accent-2: #ffb347;
+  --accent-rgb: 92, 255, 122; --accent2-rgb: 255, 179, 71; --bg-rgb: 6, 15, 10;
+}
+:root[data-theme="green"] body::before {
+  background:
+    linear-gradient(180deg, rgba(var(--bg-rgb),.38) 0%, rgba(var(--bg-rgb),.74) 55%, rgba(var(--bg-rgb),.92) 100%),
+    url("img/bg-green.jpg") 45% center / cover no-repeat;
+}
+:root[data-theme="violet"] {
+  --brand: #0d0a18; --bg: #0d0a18; --surface: #151026; --surface-2: #1d1733; --border: #2f2650;
+  --accent: #b794ff; --accent-ink: #12081c; --accent-2: #ff7ab8;
+  --accent-rgb: 183, 148, 255; --accent2-rgb: 255, 122, 184; --bg-rgb: 13, 10, 24;
+}
+:root[data-theme="violet"] body::before {
+  background:
+    linear-gradient(180deg, rgba(var(--bg-rgb),.38) 0%, rgba(var(--bg-rgb),.74) 55%, rgba(var(--bg-rgb),.92) 100%),
+    url("img/bg-violet.jpg") 72% center / cover no-repeat;
+}
+:root[data-theme="amber"] {
+  --brand: #0e0c0b; --bg: #0e0c0b; --surface: #161310; --surface-2: #1f1b15; --border: #332d22;
+  --accent: #ffc233; --accent-ink: #1a1200; --accent-2: #c084fc;
+  --accent-rgb: 255, 194, 51; --accent2-rgb: 192, 132, 252; --bg-rgb: 14, 12, 11;
+}
+:root[data-theme="amber"] body::before {
+  background:
+    linear-gradient(180deg, rgba(var(--bg-rgb),.38) 0%, rgba(var(--bg-rgb),.74) 55%, rgba(var(--bg-rgb),.92) 100%),
+    url("img/bg-amber.jpg") center / cover no-repeat;
 }
 /* ---- Theme switcher ---- */
 .theme-wrap { position: relative; }
@@ -354,3 +383,4 @@ h1 { font-weight: 800; letter-spacing: -.025em; }
 .menu > li > a.top { text-transform: uppercase; font-size: .78rem; letter-spacing: .09em; font-weight: 700; }
 .btn-primary { box-shadow: 0 6px 22px rgba(var(--accent-rgb), .22); }
 ::selection { background: rgba(var(--accent-rgb), .35); color: #fff; }
+.hero .sub, .hero .stats span { color: #d6d4e0; text-shadow: 0 1px 10px rgba(0,0,0,.65); }

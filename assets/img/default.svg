@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 576" preserveAspectRatio="xMidYMid slice">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d1530"/><stop offset="1" stop-color="#0d0a14"/></linearGradient>
-<radialGradient id="r" cx=".5" cy=".85" r=".6"><stop offset="0" stop-color="#b36bff" stop-opacity=".45"/><stop offset="1" stop-color="#b36bff" stop-opacity="0"/></radialGradient></defs>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1530"/><stop offset="1" stop-color="#070c1c"/></linearGradient>
+<radialGradient id="r" cx=".5" cy=".85" r=".6"><stop offset="0" stop-color="#4d9bff" stop-opacity=".45"/><stop offset="1" stop-color="#4d9bff" stop-opacity="0"/></radialGradient></defs>
 <rect width="768" height="576" fill="url(#g)"/><rect width="768" height="576" fill="url(#r)"/>
 <g fill="#ffffff" opacity=".9"><path transform="translate(264,170) scale(2)" d="M60 0C27 0 3 30-4 46 3 62 27 92 60 92s57-30 64-46C117 30 93 0 60 0zm0 76a30 30 0 1 1 0-60 30 30 0 0 1 0 60zm0-47a17 17 0 1 0 0 34 17 17 0 0 0 0-34z"/></g>
 </svg>
